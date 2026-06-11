@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=COSMIC Gesture Manager Applet
+Comment=Panel controls for the gesture daemon
+Type=Application
+Icon=com.github.common-guid.jestyur
+Exec=cosmic-gesture-manager-applet
+Terminal=false
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicHoverPopup=Auto

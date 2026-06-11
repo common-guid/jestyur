@@ -1,14 +1,10 @@
 [Desktop Entry]
-Name=Cosmic Gesture Manager
-Comment=touch and gesture customization
+Name=COSMIC Gesture Manager
+Comment=Touch and gesture customization
 Type=Application
 Icon=com.github.common-guid.jestyur
-Exec=cosmic-gesture-manager %F
+Exec=cosmic-gesture-manager
 Terminal=false
 StartupNotify=true
-Categories=COSMIC
-Keywords=COSMIC
-NoDisplay=true
-X-CosmicApplet=true
-X-CosmicHoverPopup=Auto
-MimeType=
+Categories=Settings;Utility;
+Keywords=gesture;touchpad;COSMIC;

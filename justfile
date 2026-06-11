@@ -1,4 +1,5 @@
 name := 'cosmic-gesture-manager'
+applet-name := 'cosmic-gesture-manager-applet'
 appid := 'com.github.common-guid.jestyur'
 
 rootdir := ''
@@ -7,9 +8,11 @@ prefix := '/usr'
 # Installation paths
 base-dir := absolute_path(clean(rootdir / prefix))
 cargo-target-dir := env('CARGO_TARGET_DIR', 'target')
-appdata-dst := base-dir / 'share' / 'appdata' / appid + '.metainfo.xml'
+appdata-dst := base-dir / 'share' / 'metainfo' / appid + '.metainfo.xml'
 bin-dst := base-dir / 'bin' / name
+applet-bin-dst := base-dir / 'bin' / applet-name
 desktop-dst := base-dir / 'share' / 'applications' / appid + '.desktop'
+applet-desktop-dst := base-dir / 'share' / 'cosmic' / 'applets' / appid + '.desktop'
 icon-dst := base-dir / 'share' / 'icons' / 'hicolor' / 'scalable' / 'apps' / appid + '.svg'
 
 # Default recipe which runs `just build-release`
@@ -37,11 +40,11 @@ build-release *args: (build-debug '--release' args)
 build-vendored *args: vendor-extract (build-release '--frozen --offline' args)
 
 # Runs a clippy check
-check *args:
+clippy-check *args:
     cargo clippy --all-features {{args}} -- -W clippy::pedantic
 
 # Runs a clippy check with JSON message format
-check-json: (check '--message-format=json')
+check-json: (clippy-check '--message-format=json')
 
 # Run the application for testing purposes
 run *args:
@@ -50,13 +53,15 @@ run *args:
 # Installs files
 install:
     install -Dm0755 {{ cargo-target-dir / 'release' / name }} {{bin-dst}}
+    install -Dm0755 {{ cargo-target-dir / 'release' / applet-name }} {{applet-bin-dst}}
     install -Dm0644 resources/app.desktop {{desktop-dst}}
+    install -Dm0644 resources/applet.desktop {{applet-desktop-dst}}
     install -Dm0644 resources/app.metainfo.xml {{appdata-dst}}
     install -Dm0644 resources/icon.svg {{icon-dst}}
 
 # Uninstalls installed files
 uninstall:
-    rm {{bin-dst}} {{desktop-dst}} {{icon-dst}}
+    rm {{bin-dst}} {{applet-bin-dst}} {{desktop-dst}} {{applet-desktop-dst}} {{icon-dst}}
 
 # Vendor dependencies locally
 vendor:

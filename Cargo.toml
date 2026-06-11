@@ -45,6 +45,17 @@ features = [
     "winit",
 ]
 
+[package.metadata.deb]
+depends = "$auto"
+assets = [
+    ["target/release/cosmic-gesture-manager", "usr/bin/", "755"],
+    ["target/release/cosmic-gesture-manager-applet", "usr/bin/", "755"],
+    ["resources/app.desktop", "usr/share/applications/com.github.common-guid.jestyur.desktop", "644"],
+    ["resources/applet.desktop", "usr/share/cosmic/applets/com.github.common-guid.jestyur.desktop", "644"],
+    ["resources/app.metainfo.xml", "usr/share/metainfo/com.github.common-guid.jestyur.metainfo.xml", "644"],
+    ["resources/icon.svg", "usr/share/icons/hicolor/scalable/apps/com.github.common-guid.jestyur.svg", "644"],
+]
+
 # Uncomment to test a locally-cloned libcosmic
 # [patch.'https://github.com/pop-os/libcosmic']
 # libcosmic = { path = "../libcosmic" }

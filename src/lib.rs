@@ -1,3 +1,4 @@
+pub mod applet;
 pub mod daemon;
 pub mod models;
 pub mod parser;

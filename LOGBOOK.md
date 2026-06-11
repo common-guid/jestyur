@@ -54,3 +54,48 @@ Adjusted main_window imports to use library crate modules and corrected dropdown
 Ran cargo fmt during phase-four implementation validation to normalize code formatting.
 
 ---
+# Implement phase-five applet module scaffold
+2026-06-11 06:59:44 | dev
+Added src/applet/{mod,view,watcher,update}.rs, exported applet module from src/lib.rs, and created src/bin/cosmic-gesture-manager-applet/main.rs with popover, watcher, and spawn wiring.
+
+---
+# Fix phase-five applet compile issues
+2026-06-11 07:00:26 | dev
+Switched applet module imports to crate-local paths, removed unsupported Debug derive on AppletModel, and added watcher channel type annotations for successful compilation.
+
+---
+# Adapt watcher subscription API for libcosmic
+2026-06-11 07:01:18 | dev
+Reworked applet watcher to use Subscription::run_with and function-pointer stream builder to match iced subscription API constraints.
+
+---
+# Box watcher stream type for subscription
+2026-06-11 07:02:39 | dev
+Changed applet watcher stream builder to return BoxStream so Subscription::run_with accepts the function pointer type.
+
+---
+# Resolve phase-five clippy blockers
+2026-06-11 07:03:40 | dev
+Collapsed dependency-check condition in applet init and annotated watcher builder parameter to satisfy strict clippy under Subscription::run_with API constraints.
+
+---
+# Format phase-five applet integration
+2026-06-11 07:04:11 | dev
+Ran cargo fmt while finalizing Phase 5 applet modules and binary integration before validation.
+
+---
+# Implement phase-six packaging metadata
+2026-06-11 07:10:47 | dev
+Added [package.metadata.deb] assets for binaries/app desktop/applet descriptor paths, updated justfile install mappings, and split resources into app.desktop + applet.desktop.
+
+---
+# Fix justfile duplicate recipe conflict
+2026-06-11 07:12:15 | dev
+Renamed auxiliary clippy recipe to clippy-check to remove duplicate  definition and unblock just build-release.
+
+---
+# Expand README and add user/developer docs
+2026-06-11 07:32:56 | dev
+Rewrote README with prerequisites, multiple install methods, usage and architecture sections; added docs/USAGE.md and docs/DEVELOPMENT.md.
+
+---
