@@ -32,7 +32,7 @@ sudo apt install -y cargo rustc just libxkbcommon-dev libwayland-dev libudev-dev
 ### 1) Run from source (no system install)
 ```sh
 # Standalone configuration window
-cargo run --release
+cargo run --release --bin cosmic-gesture-manager
 
 # COSMIC panel applet
 cargo run --release --bin cosmic-gesture-manager-applet

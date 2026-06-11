@@ -99,3 +99,8 @@ Renamed auxiliary clippy recipe to clippy-check to remove duplicate  definition 
 Rewrote README with prerequisites, multiple install methods, usage and architecture sections; added docs/USAGE.md and docs/DEVELOPMENT.md.
 
 ---
+# Create Action Payload Guide
+2026-06-11 14:30:37 | dev
+Added comprehensive tutorial documentation for creating shell command and keyboard macro action payloads, including ydotool key code reference, common examples, and troubleshooting section
+
+---
